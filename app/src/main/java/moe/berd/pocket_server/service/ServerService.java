@@ -17,10 +17,9 @@ public class ServerService extends Service
 	@SuppressWarnings("ConstantConditions")
 	public int onStartCommand(Intent intent,int flags,int startId)
 	{
-		String channelId = "";
+		String channelId = "running";
 		if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
 		{
-			channelId = "running";
 			NotificationChannel channel=new NotificationChannel(channelId,"Server Running",NotificationManager.IMPORTANCE_LOW);
 			channel.setDescription("Make sure the service won't die");
 			getSystemService(NotificationManager.class).createNotificationChannel(channel);
