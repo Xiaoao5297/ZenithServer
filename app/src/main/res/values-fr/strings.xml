@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Translated by:
+	sxmtrippy971@gmail.com
+Corrected by:
+	taffou2a@gmail.com
+Please leave your email or name above with a tab as prefix
+Thanks to everyone above!
+-->
+<resources>
+    <string name="application_name">Pocket Server</string>
+	
+    <string name="activity_main">Pocket Server</string>
+    <string name="activity_console">Console</string>
+	
+    <string name="button_send">Envoyer</string>
+    <string name="button_stop">Arrêter le serveur</string>
+    <string name="button_start">Démarrer le serveur</string>
+    <string name="button_mount">Monter la Bibliothèque Java(ROOT)</string>
+
+    <string name="preference_kusud_title">Utiliser (ku.sud) pour demander l\'accès root</string>
+    <string name="preference_category_console">Console</string>
+    <string name="preference_ansi_title">Activer le support ANSI</string>
+    <string name="preference_font_size_title">Taille de police</string>
+
+    <string name="message_copied">Copié.</string>
+    <string name="message_done">Fini.</string>
+    <string name="message_running">est en cours d’exécution</string>
+    <string name="message_tap_open">Appuyez pour ouvrir le serveur MinecraftPE</string>
+    <string name="message_installing">Installation, s’il vous plaît patientez...</string>
+    <string name="message_downloading">Téléchargement de %s ...</string>
+    <string name="message_install_fail">L\'installation a échoué:</string>
+    <string name="message_install_success">Installé avec succès.</string>
+    <string name="message_no_artifacts">Aucun artefact trouvé.</string>
+    <string name="message_select_repository">S\'il vous plaît sélectionnez un référentiel %s</string>
+	
+    <string name="label_management">Gestion du serveur</string>
+	<string name="label_type">Type de serveur</string>
+	
+	<string name="menu_console">Console</string>
+    <string name="menu_settings">Paramètres</string>
+    <string name="menu_kill">Arrêter le serveur</string>
+    <string name="menu_clear">Effacer</string>
+    <string name="menu_copy">Copié</string>
+    <string name="preference_install_php">Installer PHP</string>
+    <string name="preference_install_java">Installer Java</string>
+    <string name="menu_download_server">Télécharger le serveur</string>
+</resources>

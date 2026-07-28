@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <PreferenceCategory
+        android:title="@string/preference_category_general">
+
+        <CheckBoxPreference
+            android:key="AutoMountJava"
+            android:title="@string/preference_auto_mount_title"
+            android:defaultValue="false"
+            android:summary="@string/preference_auto_mount_summary"
+            android:icon="@drawable/ic_settings"/>
+
+        <CheckBoxPreference
+            android:key="KusudMode"
+            android:title="@string/preference_kusud_title"
+            android:defaultValue="false"
+            android:summary="@string/preference_kusud_summary"
+            android:icon="@drawable/ic_lock"/>
+
+        <CheckBoxPreference
+            android:key="AutoRestart"
+            android:title="崩溃自动重启"
+            android:defaultValue="true"
+            android:summary="服务器意外退出时自动重启"
+            android:icon="@drawable/ic_refresh"/>
+
+        <Preference
+            android:key="button_install_php"
+            android:title="@string/preference_install_php"
+            android:icon="@drawable/ic_php"/>
+
+        <Preference
+            android:key="button_install_php_manually"
+            android:title="@string/preference_install_php_manually"
+            android:icon="@drawable/ic_edit"/>
+
+        <Preference
+            android:key="button_install_java"
+            android:title="@string/preference_install_java"
+            android:icon="@drawable/ic_android"/>
+
+        <Preference
+            android:key="button_download_binaries"
+            android:title="@string/preference_download_binaries"
+            android:icon="@drawable/ic_download"/>
+
+        <Preference
+            android:key="button_update_repos"
+            android:title="@string/preference_update_repos"
+            android:icon="@drawable/ic_refresh"/>
+
+        <Preference
+            android:key="button_download_server"
+            android:title="@string/menu_download_server"
+            android:icon="@drawable/ic_download"/>
+
+        <Preference
+            android:key="button_readme"
+            android:title="@string/dialog_readme_title"
+            android:icon="@drawable/ic_info"/>
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:title="@string/preference_category_console">
+
+        <CheckBoxPreference
+            android:key="ANSIMode"
+            android:title="@string/preference_ansi_title"
+            android:defaultValue="true"
+            android:summary="@string/preference_ansi_summary"
+            android:icon="@drawable/ic_palette"/>
+
+        <moe.berd.pocket_server.utils.SeekBarPreference
+            android:key="ConsoleFontSize"
+            android:title="@string/preference_font_size_title"
+            android:defaultValue="16"
+            android:icon="@drawable/ic_format_size"/>
+
+        <Preference
+            android:key="button_console_font"
+            android:title="控制台字体"
+            android:summary="系统默认"
+            android:icon="@drawable/ic_format_size"/>
+        <Preference
+            android:key="button_console_wrap"
+            android:title="自动换行"
+            android:summary="保留词语换行"
+            android:icon="@drawable/ic_list"/>
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:title="编辑器">
+
+        <moe.berd.pocket_server.utils.SeekBarPreference
+            android:key="EditorFontSize"
+            android:title="编辑器字体大小"
+            android:defaultValue="14"
+            android:icon="@drawable/ic_format_size"/>
+
+        <Preference
+            android:key="button_editor_font"
+            android:title="编辑器字体"
+            android:summary="系统默认"
+            android:icon="@drawable/ic_format_size"/>
+
+    </PreferenceCategory>
+
+</PreferenceScreen>

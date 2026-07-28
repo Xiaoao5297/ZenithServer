@@ -1,0 +1,14 @@
+{
+	"version": 1,
+	"jenkins": {
+		"nukkit": [
+			"NukkitX|https://ci.nukkitx.com/job/NukkitX/job/Nukkit/job/master/"
+		],
+		"pocketmine": [
+			"PMMP|https://jenkins.pmmp.io/job/PocketMine-MP/"
+		]
+	},
+
+	"source_code": "https://github.com/fengberd/PocketServer",
+	"binaries_download": "https://www.dropbox.com/sh/bk5l4pn1pzc406b/AABzdxQENP6vw_q3p0nrfyTaa?dl=0"
+}

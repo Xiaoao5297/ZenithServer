@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="font_names">
+        <item>系统默认</item>
+        <item>JetBrains Mono</item>
+        <item>Source Code Pro</item>
+        <item>Monaspace</item>
+        <item>Fira Code</item>
+    </string-array>
+    <string-array name="font_files">
+        <item>default</item>
+        <item>JetBrainsMono.ttf</item>
+        <item>SourceCode.ttf</item>
+        <item>Monaspace.otf</item>
+        <item>FiraCode.ttf</item>
+    </string-array>
+</resources>

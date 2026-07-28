@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="15dip">
+
+            <TextView
+                android:id="@+id/label_management"
+                style="@style/ListTitleText"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="2dip"
+                android:text="@string/label_management"/>
+
+            <LinearLayout
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dip"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/button_start"
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="@string/button_start"
+                    tools:ignore="ButtonStyle"/>
+
+                <Button
+                    android:id="@+id/button_stop"
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="@string/button_stop"
+                    tools:ignore="ButtonStyle"/>
+
+                <Button
+                    android:id="@+id/button_restart"
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="重启"
+                    tools:ignore="ButtonStyle"/>
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/label_type"
+                style="@style/ListTitleText"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="2dip"
+                android:text="@string/label_type"/>
+
+            <RadioGroup
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="10dip"
+                android:weightSum="2">
+
+                <RadioButton
+                    android:layout_height="wrap_content"
+                    android:layout_width="wrap_content"
+                    android:id="@+id/radio_pocketmine"
+                    android:text="@string/check_pocketmine"
+                    android:layout_weight="1.0"/>
+
+                <RadioButton
+                    android:layout_height="wrap_content"
+                    android:layout_width="wrap_content"
+                    android:id="@+id/radio_nukkit"
+                    android:text="@string/check_nukkit"
+                    android:layout_weight="1.0"/>
+
+            </RadioGroup>
+
+            <Button
+                android:layout_height="wrap_content"
+                android:text="@string/button_mount"
+                android:layout_width="match_parent"
+                android:id="@+id/button_mount"
+                tools:ignore="ButtonStyle"/>
+
+            <TextView
+                android:id="@+id/label_path_tip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+            <LinearLayout
+                android:id="@+id/server_info_panel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="10dp"
+                android:background="#FF2D2D30"
+                android:padding="10dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/server_info_header"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="📊 服务器信息 ▼"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:paddingBottom="6dp"/>
+
+                <LinearLayout
+                    android:id="@+id/server_info_content"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/info_cpu"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="CPU: 加载中..."
+                        android:textColor="#FFCCCCCC"
+                        android:textSize="13sp"
+                        android:paddingBottom="2dp"/>
+
+                    <TextView
+                        android:id="@+id/info_mem"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="内存: 加载中..."
+                        android:textColor="#FFCCCCCC"
+                        android:textSize="13sp"
+                        android:paddingBottom="2dp"/>
+
+                    <TextView
+                        android:id="@+id/info_net"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="网络: 加载中..."
+                        android:textColor="#FFCCCCCC"
+                        android:textSize="13sp"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/label_copyright"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="15dp"
+            android:gravity="center"
+            android:text="Copyright © 2016-2019 FENGberd. All rights reserved."
+            android:textAllCaps="false"
+            android:textColor="#FF666666"
+            android:textSize="12sp"
+            tools:ignore="HardcodedText"/>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</LinearLayout>

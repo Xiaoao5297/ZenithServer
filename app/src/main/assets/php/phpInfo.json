@@ -1,0 +1,58 @@
+{
+    "php-5.6.2": {
+        "version": "5.6.2",
+        "description": "PHP 5.6.2，适用于老旧的 PocketMine 服务器(如 0.13 及以下版本)，现在不推荐",
+        "extension": [
+            "bcmath", "calendar", "Core", "ctype", "curl", "date", "ereg", "filter", "ftp", "gmp", "hash", "json", "mbstring", "mcrypt", "mysqli", "mysqlnd", "pcntl", "pcre", "Phar", "posix", "pthreads", "Reflection", "shmop", "sockets", "SPL", "sqlite3", "standard", "tokenizer", "Weakref", "yaml", "zip", "zlib"
+        ]
+    },
+    "php-7.0.9": {
+        "version": "7.0.9",
+        "description": "PHP 7.0 ，不推荐使用，推荐 PHP 7.2 或 PHP 7.3",
+        "extension": [
+            "bcmath", "Core", "curl", "date", "hash", "json", "mbstring", "openssl", "pcre", "Phar", "posix", "pthreads", "Reflection", "session", "sockets", "SPL", "sqlite3", "standard", "yaml", "zlib"
+        ]
+    },
+    "php-7.0.14": {
+        "version": "7.0.14",
+        "description": "",
+        "extension": [
+            "bcmath", "Core", "curl", "date", "gmp", "hash", "json", "mbstring", "openssl", "pcntl", "pcre", "Phar", "posix", "pthreads", "Reflection", "session", "sockets", "SPL", "sqlite3", "standard", "yaml", "zip", "zlib"
+        ]
+    },
+    "php-7.2.4": {
+        "version": "7.2.4",
+        "description": "推荐 0.14-1.1.5 开服",
+        "extension": [
+            "bcmath", "calendar", "Core", "ctype", "curl", "date", "ds", "filter", "ftp", "gmp", "hash", "igbinary", "json", "mbstring", "mysqli", "mysqlnd", "openssl", "pcntl", "pcre", "Phar", "posix", "pthreads", "Reflection", "shmop", "sockets", "SPL", "sqlite3", "standard", "tokenizer", "yaml", "zip", "zlib"
+        ]
+    },
+    "php-7.2.8": {
+        "version": "7.2.8",
+        "description": "推荐 0.14-1.1.5 开服",
+        "extension": [
+            "bcmath", "calendar", "Core", "crypto", "ctype", "curl", "date", "ds", "filter", "ftp", "gmp", "hash", "igbinary", "json", "mbstring", "mysqli", "mysqlnd", "openssl", "pcntl", "pcre", "Phar", "posix", "pthreads", "Reflection", "shmop", "sockets", "SPL", "sqlite3", "standard", "tokenizer", "yaml", "zip", "zlib"
+        ]
+    },
+    "php-7.3.16": {
+        "version": "7.3.16",
+        "description": "推荐 Incore-Pro 核心开服",
+        "extension": [
+            "bcmath", "calendar", "Core", "crypto", "ctype", "curl", "date", "dom", "ds", "filter", "ftp", "gd", "gmp", "hash", "igbinary", "json", "leveldb", "libxml", "mbstring", "mysqli", "mysqlnd", "openssl", "pcntl", "pcre", "PDO", "pdo_mysql", "pdo_sqlite", "Phar", "pocketmine_chunkutils", "posix", "pthreads", "recursionguard", "Reflection", "shmop", "SimpleXML", "sockets", "SPL", "sqlite3", "standard", "tokenizer", "xml", "xmlreader", "xmlwriter", "yaml", "zip", "zlib"
+        ]
+    },
+    "php-8.1.33": {
+        "version": "8.1.33",
+        "description": "推荐现代 PocketMine 核心",
+        "extension": [
+            "arraydebug", "bcmath", "calendar", "chunkutils2", "Core", "crypto", "ctype", "curl", "date", "dom", "encoding", "fileinfo", "filter", "ftp", "gd", "gmp", "hash", "igbinary", "json", "leveldb", "libdeflate", "libxml", "mbstring", "morton", "mysqli", "mysqlnd", "openssl", "pcntl", "pcre", "PDO", "pdo_mysql", "pdo_sqlite", "Phar", "pmmpthread", "posix", "recursionguard", "Reflection", "shmop", "SimpleXML", "sockets", "SPL", "sqlite3", "standard", "tokenizer", "xml", "xmlreader", "xmlwriter", "xxhash", "yaml", "zip", "zlib"
+        ]
+    },
+    "php-8.2.29": {
+        "version": "8.2.29",
+        "description": "推荐现代 PocketMine 核心",
+        "extension": [
+            "arraydebug", "bcmath", "calendar", "chunkutils2", "Core", "crypto", "ctype", "curl", "date", "dom", "encoding", "fileinfo", "filter", "ftp", "gd", "gmp", "hash", "igbinary", "json", "leveldb", "libdeflate", "libxml", "mbstring", "morton", "mysqli", "mysqlnd", "openssl", "pcntl", "pcre", "PDO", "pdo_mysql", "pdo_sqlite", "Phar", "pmmpthread", "posix", "random", "recursionguard", "Reflection", "shmop", "SimpleXML", "sockets", "SPL", "sqlite3", "standard", "tokenizer", "xml", "xmlreader", "xmlwriter", "xxhash", "yaml", "zip", "zlib"
+        ]
+    }
+}

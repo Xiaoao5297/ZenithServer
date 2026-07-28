@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="#FF1B1B1F">
+
+    <LinearLayout
+        android:id="@+id/frp_item_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="12dp"
+        android:clickable="true"
+        android:focusable="true">
+
+        <TextView
+            android:id="@+id/frp_item_name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="#FFCCCCCC"
+            android:textSize="16sp"/>
+
+        <ImageButton
+            android:id="@+id/frp_item_expand"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_terminal"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:padding="8dp"
+            android:contentDescription="展开日志"/>
+
+        <ImageButton
+            android:id="@+id/frp_item_more"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_more_vert"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:padding="8dp"
+            android:contentDescription="更多"/>
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/frp_item_switch"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/frp_item_log"
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:background="#FF0D0D10"
+        android:textColor="#FFA0A0A0"
+        android:textSize="12sp"
+        android:typeface="monospace"
+        android:visibility="gone"
+        android:padding="8dp"
+        android:scrollbars="vertical"
+        android:scrollbarStyle="insideOverlay"/>
+
+</LinearLayout>

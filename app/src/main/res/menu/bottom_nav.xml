@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_home"
+        android:icon="@drawable/ic_dns"
+        android:title="首页"/>
+    <item
+        android:id="@+id/nav_console"
+        android:icon="@drawable/ic_terminal"
+        android:title="控制台"/>
+    <item
+        android:id="@+id/nav_settings"
+        android:icon="@drawable/ic_settings"
+        android:title="设置"/>
+    <item
+        android:id="@+id/nav_assistant"
+        android:icon="@drawable/ic_dns"
+        android:title="服务器助手"/>
+</menu>
