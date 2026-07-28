@@ -595,6 +595,7 @@ public class MainActivity extends AppCompatActivity implements Handler.Callback
 
 	public boolean openUrlFromJson(String key)
 	{
+		if(urls_json==null) return false;
 		try
 		{
 			startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(urls_json.getString(key))));
