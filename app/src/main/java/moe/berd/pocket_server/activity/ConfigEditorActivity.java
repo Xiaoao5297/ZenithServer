@@ -105,6 +105,7 @@ public class ConfigEditorActivity extends AppCompatActivity
 						.setPositiveButton("确定",(d,w)->{
 							String val=input.getText().toString().trim();
 							entry.value=val;
+							sw.setChecked("true".equals(val)||"on".equals(val));
 							sw.setText(val);
 						})
 						.setNegativeButton("取消",null)
@@ -246,6 +247,12 @@ public class ConfigEditorActivity extends AppCompatActivity
 				sb.append(line).append("\n");
 			}
 			br.close();
+			while(entryIdx<entries.size())
+			{
+				ConfigEntry entry=entries.get(entryIdx);
+				sb.append(entry.key).append(": ").append(entry.value).append("\n");
+				entryIdx++;
+			}
 
 			FileOutputStream fos=new FileOutputStream(file);
 			fos.write(sb.toString().getBytes(StandardCharsets.UTF_8));
