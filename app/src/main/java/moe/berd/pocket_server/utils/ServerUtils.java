@@ -23,8 +23,7 @@ import moe.berd.pocket_server.fragment.*;
 public class ServerUtils
 {
 	private static File appDirectory=null, appFilesDirectory=null, phpFile=null;
-	private static File nukkitDataDirectory=new File(Environment.getExternalStorageDirectory(),"Nukkit"), pocketmineDataDirectory=new File(Environment
-		.getExternalStorageDirectory(),"PocketMine");
+	private static File nukkitDataDirectory=null, pocketmineDataDirectory=null;
 	
 	private static volatile Process serverProcess=null;
 	private static volatile InputStreamReader stdout=null;
@@ -74,6 +73,10 @@ public class ServerUtils
 	
 	public static File getDataDirectory()
 	{
+		File extDir=Environment.getExternalStorageDirectory();
+		if(extDir==null) extDir=new File("/sdcard");
+		if(nukkitDataDirectory==null) nukkitDataDirectory=new File(extDir,"Nukkit");
+		if(pocketmineDataDirectory==null) pocketmineDataDirectory=new File(extDir,"PocketMine");
 		File dir=MainActivity.nukkitMode ? nukkitDataDirectory : pocketmineDataDirectory;
 		dir.mkdirs();
 		return dir;
