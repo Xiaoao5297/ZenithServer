@@ -1,4 +1,4 @@
-package moe.berd.pocket_server.utils;
+package com.xiaoao5297.zenith_server.utils;
 
 import android.annotation.*;
 import android.content.*;
@@ -15,9 +15,9 @@ import java.util.*;
 
 import javax.net.ssl.*;
 
-import moe.berd.pocket_server.activity.*;
-import moe.berd.pocket_server.exception.*;
-import moe.berd.pocket_server.fragment.*;
+import com.xiaoao5297.zenith_server.activity.*;
+import com.xiaoao5297.zenith_server.exception.*;
+import com.xiaoao5297.zenith_server.fragment.*;
 
 @SuppressWarnings({"ResultOfMethodCallIgnored","UnusedReturnValue","WeakerAccess"})
 public class ServerUtils
@@ -86,7 +86,7 @@ public class ServerUtils
 	{
 		try
 		{
-			ConsoleFragment.logLine("[PocketServer] Killing server...");
+			ConsoleFragment.logLine("[ZenithServer] Killing server...");
 			if(serverProcess!=null)
 			{
 				serverProcess.destroy();
@@ -95,7 +95,7 @@ public class ServerUtils
 		}
 		catch(Exception e)
 		{
-			Log.e("PocketServer","killServer failed",e);
+			Log.e("ZenithServer","killServer failed",e);
 		}
 	}
 
@@ -227,21 +227,21 @@ public class ServerUtils
 				boolean crashed=System.currentTimeMillis()-startTime>=3000;
 				if(crashed)
 				{
-					ConsoleFragment.logLine("[PocketServer] Server was stopped.");
+					ConsoleFragment.logLine("[ZenithServer] Server was stopped.");
 				}
 				else
 				{
-					ConsoleFragment.logLine("[PocketServer] Server start failed!");
+					ConsoleFragment.logLine("[ZenithServer] Server start failed!");
 					MainActivity.postStartFailedWarning();
 				}
 				boolean autoRestart=ConfigProvider.getBoolean("AutoRestart",true) && !isManualStop && crashed;
 				isManualStop=false;
 				if(autoRestart)
 				{
-					ConsoleFragment.logLine("[PocketServer] 10 秒后自动重启...");
+					ConsoleFragment.logLine("[ZenithServer] 10 秒后自动重启...");
 					try { Thread.sleep(10000); } catch(Exception ignored){}
 					if(isRunning()) return;
-					ConsoleFragment.logLine("[PocketServer] 正在自动重启...");
+					ConsoleFragment.logLine("[ZenithServer] 正在自动重启...");
 					runServer();
 				}
 				else
@@ -254,7 +254,7 @@ public class ServerUtils
 		}
 		catch(Exception e)
 		{
-			ConsoleFragment.logLine("[PocketServer] Unable to start " + (MainActivity.nukkitMode ? "Java" : "PHP") + ".");
+			ConsoleFragment.logLine("[ZenithServer] Unable to start " + (MainActivity.nukkitMode ? "Java" : "PHP") + ".");
 			ConsoleFragment.logLine(e.toString());
 			MainActivity.postStopService();
 			killServer();
@@ -266,7 +266,7 @@ public class ServerUtils
 	public static void restartServer()
 	{
 		new Thread(()->{
-			ConsoleFragment.logLine("[PocketServer] 正在重启服务器...");
+			ConsoleFragment.logLine("[ZenithServer] 正在重启服务器...");
 			writeCommand("stop");
 			try { Thread.sleep(2000); } catch(Exception ignored){}
 			if(isRunning())
@@ -456,7 +456,7 @@ public class ServerUtils
 		while((l=r.readLine())!=null) out.append(l).append("\n");
 		r.close();
 		int code=proc.waitFor();
-		Log.d("PocketServer","tar exit="+code+" out="+out.toString());
+		Log.d("ZenithServer","tar exit="+code+" out="+out.toString());
 		xzFile.delete();
 		if(code!=0) throw new RuntimeException("解压失败("+code+"):\n"+out.toString());
 		File extracted=new File(appDir,filename);
@@ -465,7 +465,7 @@ public class ServerUtils
 			String listing=appDir.getAbsolutePath()+" 下文件: ";
 			String[] children=appDir.list();
 			if(children!=null) for(String c:children) listing+=c+" ";
-			Log.e("PocketServer","未找到 "+filename+" 目录文件: "+listing);
+			Log.e("ZenithServer","未找到 "+filename+" 目录文件: "+listing);
 			throw new RuntimeException("未找到 "+filename+"\n"+listing);
 		}
 		extracted.renameTo(phpTarget);

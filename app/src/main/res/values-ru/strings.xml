@@ -9,9 +9,9 @@ Thanks to everyone above!
 -->
 
 <resources>
-    <string name="application_name">Pocket Server</string>
+    <string name="application_name">ZenithServer</string>
 
-    <string name="activity_main">Pocket Server</string>
+    <string name="activity_main">ZenithServer</string>
     <string name="activity_console">Консоль</string>
     <string name="activity_settings">Настройки</string>
 
@@ -49,7 +49,7 @@ Thanks to everyone above!
     <string name="message_copied">Скопировать.</string>
     <string name="message_done">Готово.</string>
     <string name="message_running">запущено</string>
-    <string name="message_tap_open">Нажми чтобы открыть Pocket Server</string>
+    <string name="message_tap_open">Нажми чтобы открыть ZenithServer</string>
     <string name="message_installing">Установка, Пожалуйста подождите...</string>
     <string name="message_downloading">Скачивание %s ...</string>
     <string name="message_install_fail">Установка не удалась:</string>

@@ -1,6 +1,6 @@
-# PocketServer 安全审计 & 缺陷分析报告
+# ZenithServer 安全审计 & 缺陷分析报告
 
-> 基于 **PocketServer** `v1.1.1.0` 源码分析  
+> 基于 **ZenithServer** `v1.1.1.0` 源码分析  
 > 涵盖安全漏洞、空指针/逻辑缺陷、线程安全问题、资源泄漏、代码质量问题
 
 ---
@@ -311,7 +311,7 @@ writer.close();
 | 条目 | 内容 |
 |------|------|
 | **在哪里** | `ServerUtils.java:48` |
-| **是什么** | `new File("/data/user/0/net.fengberd.minecraftpe_server/files/")` — 硬编码包名路径 |
+| **是什么** | `new File("/data/user/0/com.xiaoao5297.zenith_server/files/")` — 硬编码包名路径 |
 | **为什么** | 如果包名更改（如 fork 后重新打包），路径会失效。硬编码不应出现在生产代码中。 |
 | **如何修复** | 使用 `Context.getFilesDir()` 动态获取；仅将硬编码路径作为最后 fallback |
 
@@ -400,7 +400,7 @@ os.write(logText.getBytes(StandardCharsets.UTF_8));
 
 ## 总结
 
-PocketServer 整体设计和功能定位清晰，作为一个在 Android 上运行 Minecraft 服务端的工具，其功能性实现完整。然而在**安全性方面存在严重短板**，最主要的风险是 **SSL/TLS 证书校验完全禁用**，结合 `Runtime.exec` 的字符串拼接和全局 SSL 设置污染，构成了一条从网络劫持到代码执行的完整攻击链。
+ZenithServer 整体设计和功能定位清晰，作为一个在 Android 上运行 Minecraft 服务端的工具，其功能性实现完整。然而在**安全性方面存在严重短板**，最主要的风险是 **SSL/TLS 证书校验完全禁用**，结合 `Runtime.exec` 的字符串拼接和全局 SSL 设置污染，构成了一条从网络劫持到代码执行的完整攻击链。
 
 建议优先修复顺序：
 1. **SSL 校验** — 移除自定义 TrustManager，恢复系统默认

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+<manifest     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.xiaoao5297.zenith_server">
 
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
@@ -16,7 +17,7 @@
         android:usesCleartextTraffic="true"
         tools:replace="android:label">
         <activity
-            android:name="moe.berd.pocket_server.activity.MainActivity"
+            android:name=".activity.MainActivity"
             android:exported="true"
             android:label="@string/activity_main">
             <intent-filter>
@@ -27,34 +28,34 @@
         </activity>
 
         <service
-            android:name="moe.berd.pocket_server.service.ServerService"
+            android:name=".service.ServerService"
             android:exported="false"
             android:icon="@drawable/ic_launcher"
             android:label="Server Service">
         </service>
 
         <activity
-            android:name="moe.berd.pocket_server.activity.EditorActivity"
+            android:name=".activity.EditorActivity"
             android:exported="false"
             android:theme="@style/AppTheme">
         </activity>
         <activity
-            android:name="moe.berd.pocket_server.activity.FrpActivity"
+            android:name=".activity.FrpActivity"
             android:exported="false"
             android:theme="@style/AppTheme">
         </activity>
         <activity
-            android:name="moe.berd.pocket_server.activity.BackupActivity"
+            android:name=".activity.BackupActivity"
             android:exported="false"
             android:theme="@style/AppTheme">
         </activity>
         <activity
-            android:name="moe.berd.pocket_server.activity.FileBrowserActivity"
+            android:name=".activity.FileBrowserActivity"
             android:exported="false"
             android:theme="@style/AppTheme">
         </activity>
         <activity
-            android:name="moe.berd.pocket_server.activity.ConfigEditorActivity"
+            android:name=".activity.ConfigEditorActivity"
             android:exported="false"
             android:theme="@style/AppTheme">
         </activity>

@@ -1,4 +1,4 @@
-package moe.berd.pocket_server.utils;
+package com.xiaoao5297.zenith_server.utils;
 
 import android.content.*;
 

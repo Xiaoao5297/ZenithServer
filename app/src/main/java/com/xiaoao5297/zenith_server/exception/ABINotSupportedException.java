@@ -1,4 +1,4 @@
-package moe.berd.pocket_server.exception;
+package com.xiaoao5297.zenith_server.exception;
 
 public class ABINotSupportedException extends RuntimeException
 {

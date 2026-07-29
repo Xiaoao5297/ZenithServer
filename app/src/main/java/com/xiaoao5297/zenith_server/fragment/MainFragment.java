@@ -1,4 +1,4 @@
-package moe.berd.pocket_server.fragment;
+package com.xiaoao5297.zenith_server.fragment;
 
 import android.app.AlertDialog;
 import android.app.ProgressDialog;
@@ -9,13 +9,13 @@ import android.widget.*;
 
 import androidx.fragment.app.Fragment;
 
-import net.fengberd.minecraftpe_server.*;
+import com.xiaoao5297.zenith_server.R;
 
-import moe.berd.pocket_server.activity.MainActivity;
-import moe.berd.pocket_server.utils.ConfigProvider;
-import moe.berd.pocket_server.utils.ServerUtils;
+import com.xiaoao5297.zenith_server.activity.MainActivity;
+import com.xiaoao5297.zenith_server.utils.ConfigProvider;
+import com.xiaoao5297.zenith_server.utils.ServerUtils;
 
-import static moe.berd.pocket_server.activity.MainActivity.*;
+import static com.xiaoao5297.zenith_server.activity.MainActivity.*;
 
 public class MainFragment extends Fragment implements View.OnClickListener
 {

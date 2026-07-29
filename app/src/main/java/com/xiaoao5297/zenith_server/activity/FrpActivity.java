@@ -1,4 +1,4 @@
-package moe.berd.pocket_server.activity;
+package com.xiaoao5297.zenith_server.activity;
 
 import android.os.Bundle;
 import android.os.Handler;
@@ -12,8 +12,8 @@ import android.widget.*;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.material.switchmaterial.SwitchMaterial;
-import net.fengberd.minecraftpe_server.R;
-import moe.berd.pocket_server.utils.ConfigProvider;
+import com.xiaoao5297.zenith_server.R;
+import com.xiaoao5297.zenith_server.utils.ConfigProvider;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;

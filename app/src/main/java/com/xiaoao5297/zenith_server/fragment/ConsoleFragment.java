@@ -1,4 +1,4 @@
-package moe.berd.pocket_server.fragment;
+package com.xiaoao5297.zenith_server.fragment;
 
 import android.content.ClipboardManager;
 import android.content.*;
@@ -10,14 +10,14 @@ import android.widget.*;
 
 import androidx.fragment.app.Fragment;
 
-import moe.berd.pocket_server.utils.ConfigProvider;
+import com.xiaoao5297.zenith_server.utils.ConfigProvider;
 
-import net.fengberd.minecraftpe_server.*;
+import com.xiaoao5297.zenith_server.R;
 
-import moe.berd.pocket_server.activity.*;
-import moe.berd.pocket_server.utils.*;
+import com.xiaoao5297.zenith_server.activity.*;
+import com.xiaoao5297.zenith_server.utils.*;
 
-import static moe.berd.pocket_server.activity.MainActivity.*;
+import static com.xiaoao5297.zenith_server.activity.MainActivity.*;
 
 public class ConsoleFragment extends Fragment implements Handler.Callback
 {

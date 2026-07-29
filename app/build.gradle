@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace 'net.fengberd.minecraftpe_server'
+    namespace 'com.xiaoao5297.zenith_server'
     compileSdk 34
 
     defaultConfig {
-        applicationId "net.fengberd.minecraftpe_server"
+        applicationId "com.xiaoao5297.zenith_server"
         minSdkVersion 21
         targetSdk 28
         versionCode 1101

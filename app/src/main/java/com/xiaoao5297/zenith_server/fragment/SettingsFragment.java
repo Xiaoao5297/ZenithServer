@@ -1,4 +1,4 @@
-package moe.berd.pocket_server.fragment;
+package com.xiaoao5297.zenith_server.fragment;
 
 import android.app.AlertDialog;
 import android.app.ProgressDialog;
@@ -8,17 +8,17 @@ import android.os.*;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 
-import net.fengberd.minecraftpe_server.*;
+import com.xiaoao5297.zenith_server.R;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.*;
 
-import moe.berd.pocket_server.activity.*;
-import moe.berd.pocket_server.activity.MainActivity;
-import moe.berd.pocket_server.exception.*;
-import moe.berd.pocket_server.utils.*;
+import com.xiaoao5297.zenith_server.activity.*;
+import com.xiaoao5297.zenith_server.activity.MainActivity;
+import com.xiaoao5297.zenith_server.exception.*;
+import com.xiaoao5297.zenith_server.utils.*;
 
 public class SettingsFragment extends PreferenceFragmentCompat
 {

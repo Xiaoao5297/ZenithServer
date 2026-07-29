@@ -1,4 +1,4 @@
-package moe.berd.pocket_server.activity;
+package com.xiaoao5297.zenith_server.activity;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -19,7 +19,7 @@ import androidx.appcompat.app.AlertDialog;
 import android.app.ProgressDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
-import net.fengberd.minecraftpe_server.R;
+import com.xiaoao5297.zenith_server.R;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -31,8 +31,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import moe.berd.pocket_server.utils.ConfigProvider;
-import moe.berd.pocket_server.utils.ServerUtils;
+import com.xiaoao5297.zenith_server.utils.ConfigProvider;
+import com.xiaoao5297.zenith_server.utils.ServerUtils;
 import java.util.HashSet;
 import java.util.Set;
 

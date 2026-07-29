@@ -1,4 +1,4 @@
-package moe.berd.pocket_server.fragment;
+package com.xiaoao5297.zenith_server.fragment;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -14,14 +14,14 @@ import android.widget.Toast;
 
 import androidx.fragment.app.Fragment;
 
-import net.fengberd.minecraftpe_server.R;
+import com.xiaoao5297.zenith_server.R;
 
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
-import moe.berd.pocket_server.activity.MainActivity;
-import moe.berd.pocket_server.utils.ConfigProvider;
+import com.xiaoao5297.zenith_server.activity.MainActivity;
+import com.xiaoao5297.zenith_server.utils.ConfigProvider;
 
 public class FileFragment extends Fragment
 {
@@ -90,17 +90,17 @@ public class FileFragment extends Fragment
 
 	private int getIconRes(String name,boolean isDir)
 	{
-		if(isDir) return net.fengberd.minecraftpe_server.R.drawable.ic_folder;
+		if(isDir) return com.xiaoao5297.zenith_server.R.drawable.ic_folder;
 		String ext=name.contains(".")?name.substring(name.lastIndexOf('.')+1).toLowerCase():"";
-		if("php".equals(ext)) return net.fengberd.minecraftpe_server.R.drawable.ic_php;
-		if("java".equals(ext)) return net.fengberd.minecraftpe_server.R.drawable.ic_android;
+		if("php".equals(ext)) return com.xiaoao5297.zenith_server.R.drawable.ic_php;
+		if("java".equals(ext)) return com.xiaoao5297.zenith_server.R.drawable.ic_android;
 		if("json".equals(ext)||"xml".equals(ext)||"html".equals(ext)||"yml".equals(ext)||"yaml".equals(ext)||"js".equals(ext)||"py".equals(ext)||"c".equals(ext)||"h".equals(ext)||"cpp".equals(ext))
-			return net.fengberd.minecraftpe_server.R.drawable.ic_code;
+			return com.xiaoao5297.zenith_server.R.drawable.ic_code;
 		if("zip".equals(ext)||"jar".equals(ext)||"phar".equals(ext)||"tar".equals(ext)||"gz".equals(ext))
-			return net.fengberd.minecraftpe_server.R.drawable.ic_archive;
+			return com.xiaoao5297.zenith_server.R.drawable.ic_archive;
 		if("png".equals(ext)||"jpg".equals(ext)||"jpeg".equals(ext)||"gif".equals(ext))
-			return net.fengberd.minecraftpe_server.R.drawable.ic_storage;
-		return net.fengberd.minecraftpe_server.R.drawable.ic_description;
+			return com.xiaoao5297.zenith_server.R.drawable.ic_storage;
+		return com.xiaoao5297.zenith_server.R.drawable.ic_description;
 	}
 
 	private void loadFiles()
@@ -138,7 +138,7 @@ public class FileFragment extends Fragment
 	{
 		try
 		{
-			Intent intent=new Intent(getActivity(),moe.berd.pocket_server.activity.EditorActivity.class);
+			Intent intent=new Intent(getActivity(),com.xiaoao5297.zenith_server.activity.EditorActivity.class);
 			intent.putExtra("path",file.getAbsolutePath());
 			startActivity(intent);
 		}

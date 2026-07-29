@@ -1,4 +1,4 @@
-package moe.berd.pocket_server.activity;
+package com.xiaoao5297.zenith_server.activity;
 
 import android.Manifest;
 import android.app.*;
@@ -23,7 +23,7 @@ import androidx.viewpager2.widget.ViewPager2;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.navigation.NavigationBarView;
 
-import net.fengberd.minecraftpe_server.R;
+import com.xiaoao5297.zenith_server.R;
 
 import org.json.*;
 
@@ -31,13 +31,13 @@ import java.io.*;
 import java.net.*;
 import java.nio.charset.*;
 
-import moe.berd.pocket_server.exception.*;
-import moe.berd.pocket_server.fragment.ConsoleFragment;
-import moe.berd.pocket_server.fragment.MainFragment;
-import moe.berd.pocket_server.fragment.ServerAssistantFragment;
-import moe.berd.pocket_server.fragment.SettingsFragment;
-import moe.berd.pocket_server.service.*;
-import moe.berd.pocket_server.utils.*;
+import com.xiaoao5297.zenith_server.exception.*;
+import com.xiaoao5297.zenith_server.fragment.ConsoleFragment;
+import com.xiaoao5297.zenith_server.fragment.MainFragment;
+import com.xiaoao5297.zenith_server.fragment.ServerAssistantFragment;
+import com.xiaoao5297.zenith_server.fragment.SettingsFragment;
+import com.xiaoao5297.zenith_server.service.*;
+import com.xiaoao5297.zenith_server.utils.*;
 
 @SuppressWarnings({"ResultOfMethodCallIgnored","UnusedReturnValue"})
 public class MainActivity extends AppCompatActivity implements Handler.Callback
@@ -421,7 +421,7 @@ public class MainActivity extends AppCompatActivity implements Handler.Callback
 		{
 			ConsoleFragment cf=(ConsoleFragment)pagerAdapter.pages[1];
 			ClipboardManager cm=(ClipboardManager)getSystemService(Context.CLIPBOARD_SERVICE);
-			cm.setPrimaryClip(ClipData.newPlainText("PocketServer_ConsoleLog",ConsoleFragment.currentLog));
+			cm.setPrimaryClip(ClipData.newPlainText("ZenithServer_ConsoleLog",ConsoleFragment.currentLog));
 			toast(R.string.message_copied);
 			return true;
 		}
@@ -501,7 +501,7 @@ public class MainActivity extends AppCompatActivity implements Handler.Callback
 					}
 					catch(Exception e)
 					{
-						Log.e("PocketServer","startFailedDialog",e);
+						Log.e("ZenithServer","startFailedDialog",e);
 					}
 				}
 			});
@@ -710,7 +710,7 @@ public class MainActivity extends AppCompatActivity implements Handler.Callback
 			}
 			catch(Exception e)
 			{
-				Log.e("PocketServer","error",e);
+				Log.e("ZenithServer","error",e);
 			}
 		}
 	}
@@ -846,7 +846,7 @@ public class MainActivity extends AppCompatActivity implements Handler.Callback
 	}
 				catch(Exception e)
 				{
-					Log.e("PocketServer","alertABIWarning",e);
+					Log.e("ZenithServer","alertABIWarning",e);
 				}
 			}
 		});
@@ -874,7 +874,7 @@ public class MainActivity extends AppCompatActivity implements Handler.Callback
 		}
 		catch(Exception e)
 		{
-			Log.e("PocketServer","tryDismissDialog",e);
+			Log.e("ZenithServer","tryDismissDialog",e);
 		}
 	}
 

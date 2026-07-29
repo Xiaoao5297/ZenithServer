@@ -8,9 +8,9 @@ Please leave your email or name above with a tab as prefix
 Thanks to everyone above!
 -->
 <resources>
-    <string name="application_name">Pocket Server</string>
+    <string name="application_name">ZenithServer</string>
 
-    <string name="activity_main">Pocket Server</string>
+    <string name="activity_main">ZenithServer</string>
     <string name="activity_console">Console</string>
     <string name="activity_settings">Settings</string>
 
@@ -44,7 +44,7 @@ Thanks to everyone above!
     <string name="message_copied">Copied.</string>
     <string name="message_done">Done.</string>
     <string name="message_running">is running</string>
-    <string name="message_tap_open">Tap to open Pocket Server</string>
+    <string name="message_tap_open">Tap to open ZenithServer</string>
     <string name="message_installing">Installing, Please wait...</string>
     <string name="message_downloading">Downloading %s ...</string>
     <string name="message_install_fail">Install failed:</string>

@@ -1,4 +1,4 @@
-package moe.berd.pocket_server.utils;
+package com.xiaoao5297.zenith_server.utils;
 
 import android.content.*;
 import android.content.res.*;
@@ -9,7 +9,7 @@ import android.widget.*;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceViewHolder;
 
-import net.fengberd.minecraftpe_server.*;
+import com.xiaoao5297.zenith_server.R;
 
 @SuppressWarnings("WeakerAccess")
 public class SeekBarPreference extends Preference implements SeekBar.OnSeekBarChangeListener

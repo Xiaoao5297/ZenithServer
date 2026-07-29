@@ -8,9 +8,9 @@ Please leave your email or name above with a tab as prefix
 Thanks to everyone above!
 -->
 <resources>
-    <string name="application_name">口袋服务器</string>
+    <string name="application_name">ZenithServer</string>
 
-    <string name="activity_main">口袋服务器</string>
+    <string name="activity_main">ZenithServer</string>
     <string name="activity_console">控制台</string>
     <string name="activity_settings">设置</string>
 

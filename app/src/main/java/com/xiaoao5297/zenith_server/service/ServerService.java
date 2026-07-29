@@ -1,4 +1,4 @@
-package moe.berd.pocket_server.service;
+package com.xiaoao5297.zenith_server.service;
 
 import android.app.*;
 import android.content.*;
@@ -6,10 +6,10 @@ import android.os.*;
 
 import androidx.core.app.NotificationCompat;
 
-import net.fengberd.minecraftpe_server.*;
+import com.xiaoao5297.zenith_server.R;
 
-import moe.berd.pocket_server.activity.*;
-import moe.berd.pocket_server.utils.*;
+import com.xiaoao5297.zenith_server.activity.*;
+import com.xiaoao5297.zenith_server.utils.*;
 
 public class ServerService extends Service
 {

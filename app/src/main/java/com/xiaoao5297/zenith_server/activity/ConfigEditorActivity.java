@@ -1,4 +1,4 @@
-package moe.berd.pocket_server.activity;
+package com.xiaoao5297.zenith_server.activity;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -17,7 +17,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
-import net.fengberd.minecraftpe_server.R;
+import com.xiaoao5297.zenith_server.R;
 
 import java.io.BufferedReader;
 import java.io.File;
