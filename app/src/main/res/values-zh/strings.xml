@@ -93,4 +93,65 @@ Thanks to everyone above!
     <string name="label_php_version">版本</string>
     <string name="label_php_extensions">支持的扩展</string>
     <string name="button_install">安装</string>
+
+    <string name="tab_files">服务器助手</string>
+    <string name="server_assistant">服务器助手</string>
+    <string name="frp">内网穿透</string>
+    <string name="frp_description">将本地服务器暴露到公网</string>
+    <string name="auto_backup">自动备份</string>
+    <string name="backup_description">定时备份服务器数据</string>
+    <string name="file_manager">文件管理</string>
+    <string name="file_manager_description">浏览和管理服务器文件</string>
+
+    <string name="button_restart">重启</string>
+    <string name="button_save">保存</string>
+    <string name="button_delete">删除</string>
+    <string name="button_rename">重命名</string>
+    <string name="button_copy">复制</string>
+    <string name="button_cut">剪切</string>
+    <string name="button_paste">粘贴</string>
+    <string name="button_text_edit">文本编辑</string>
+    <string name="button_confirm_kill">确定停止</string>
+    <string name="button_unselect_all">取消全选</string>
+
+    <string name="save_success">保存成功。</string>
+    <string name="save_failed">保存失败：</string>
+    <string name="delete_failed">删除失败：</string>
+    <string name="rename_success">重命名成功。</string>
+    <string name="rename_failed">重命名失败。</string>
+    <string name="paste_done">粘贴完成。</string>
+    <string name="paste_failed">粘贴失败：</string>
+    <string name="deleted">已删除。</string>
+    <string name="copied">已复制：</string>
+    <string name="cut_msg">已剪切：</string>
+
+    <string name="server_killed">服务器已强制停止。</string>
+    <string name="force_kill_title">强制停止服务器</string>
+    <string name="force_kill_message">强制停止服务器可能会丢失服务器数据，如地图、玩家数据等，请仅在不得已的情况下使用。</string>
+
+    <string name="confirm_delete_title">确认删除</string>
+    <string name="confirm_delete">确定要删除「%s」吗？</string>
+    <string name="delete_dir_warning">\n目录内的所有文件也会被删除。</string>
+    <string name="delete_config_title">删除配置</string>
+    <string name="confirm_delete_config">确定要删除「%s」吗？</string>
+
+    <string name="open_confirm_title">打开确认</string>
+    <string name="file_too_large">文件大小 %dMB，超过 5MB。</string>
+    <string name="not_text_format">文件格式（%s）不是文本格式。</string>
+    <string name="confirm_open_text">确定要以文本编辑器打开吗？</string>
+    <string name="cannot_open_file">无法打开文件：</string>
+
+    <string name="input_value_title">输入值</string>
+    <string name="cannot_paste_to_self">不能将文件或文件夹粘贴到自身内部。</string>
+    <string name="target_exists">目标已存在同名的文件或文件夹。</string>
+    <string name="click_to_paste">. （点击粘贴）</string>
+    <string name="current_directory">. （当前目录）</string>
+    <string name="deleting_progress">正在删除…</string>
+    <string name="pasting_progress">正在粘贴…</string>
+
+    <string name="parse_failed">解析失败：</string>
+    <string name="editing_label">编辑：</string>
+
+    <string name="preference_auto_restart_title">服务器自动重启</string>
+    <string name="preference_auto_restart_summary">服务器关闭或以外退出时自动重启</string>
 </resources>

@@ -20,9 +20,9 @@
 
         <CheckBoxPreference
             android:key="AutoRestart"
-            android:title="服务器自动重启"
+            android:title="@string/preference_auto_restart_title"
             android:defaultValue="false"
-            android:summary="服务器关闭或以外退出时自动重启"
+            android:summary="@string/preference_auto_restart_summary"
             android:icon="@drawable/ic_refresh"/>
 
         <Preference

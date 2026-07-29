@@ -15,5 +15,5 @@
     <item
         android:id="@+id/nav_assistant"
         android:icon="@drawable/ic_dns"
-        android:title="服务器助手"/>
+        android:title="@string/tab_files"/>
 </menu>
