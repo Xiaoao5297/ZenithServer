@@ -7,6 +7,7 @@ import android.content.pm.*;
 import android.net.*;
 import android.os.*;
 import android.provider.Settings;
+import android.util.Log;
 import android.view.*;
 import android.widget.*;
 
@@ -279,7 +280,7 @@ public class MainActivity extends AppCompatActivity implements Handler.Callback
 						try
 						{
 							OutputStream os=getContentResolver().openOutputStream(uri);
-							os.write(ConsoleFragment.currentLog.toString().getBytes(StandardCharsets.UTF_8));
+							os.write(ConsoleFragment.getLogText().getBytes(StandardCharsets.UTF_8));
 							os.close();
 							runOnUiThread(new Runnable()
 							{
@@ -363,7 +364,7 @@ public class MainActivity extends AppCompatActivity implements Handler.Callback
 						inside.getParentFile().mkdirs();
 						ServerUtils.copyStream(getContentResolver().openInputStream(choose),new FileOutputStream(inside));
 						Runtime.getRuntime()
-							.exec("../busybox tar zxf nukkit_library.tar.gz",new String[0],new File(ServerUtils
+							.exec(new String[]{ServerUtils.getAppDirectory()+"/busybox","tar","zxf","nukkit_library.tar.gz"},new String[0],new File(ServerUtils
 								.getAppDirectory() + "/java"))
 							.waitFor();
 						inside.delete();
@@ -498,9 +499,9 @@ public class MainActivity extends AppCompatActivity implements Handler.Callback
 							.create()
 							.show();
 					}
-					catch(Exception ignored)
+					catch(Exception e)
 					{
-
+						Log.e("PocketServer","startFailedDialog",e);
 					}
 				}
 			});
@@ -707,9 +708,9 @@ public class MainActivity extends AppCompatActivity implements Handler.Callback
 					input.close();
 				}
 			}
-			catch(Exception ignored)
+			catch(Exception e)
 			{
-
+				Log.e("PocketServer","error",e);
 			}
 		}
 	}
@@ -842,10 +843,10 @@ public class MainActivity extends AppCompatActivity implements Handler.Callback
 						.setPositiveButton(R.string.dialog_abi_ignore,onclick)
 						.create()
 						.show();
-				}
-				catch(Exception ignored)
+	}
+				catch(Exception e)
 				{
-
+					Log.e("PocketServer","alertABIWarning",e);
 				}
 			}
 		});
@@ -871,9 +872,9 @@ public class MainActivity extends AppCompatActivity implements Handler.Callback
 				}
 			}
 		}
-		catch(Exception ignored)
+		catch(Exception e)
 		{
-
+			Log.e("PocketServer","tryDismissDialog",e);
 		}
 	}
 

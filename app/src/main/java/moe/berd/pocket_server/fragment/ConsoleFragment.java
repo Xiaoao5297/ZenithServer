@@ -30,6 +30,11 @@ public class ConsoleFragment extends Fragment implements Handler.Callback
 	public static CharSequence currentLine="";
 	public static SpannableStringBuilder currentLog=new SpannableStringBuilder();
 	private static final Object logLock=new Object();
+
+	public static String getLogText()
+	{
+		synchronized(logLock) { return currentLog.toString(); }
+	}
 	
 	public Button button_command=null;
 	public TextView label_log=null, label_current=null;
