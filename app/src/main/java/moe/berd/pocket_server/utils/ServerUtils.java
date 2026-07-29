@@ -44,7 +44,7 @@ public class ServerUtils
 			}
 			else
 			{
-				appFilesDirectory=new File("/data/user/0/net.fengberd.minecraftpe_server/files/");
+				appFilesDirectory=new File("/data/user/0/"+ctx.getPackageName()+"/files/");
 			}
 		}
 		appDirectory=appFilesDirectory.getParentFile();
