@@ -121,6 +121,12 @@ public class ConfigEditorActivity extends AppCompatActivity
 				input.setTextColor(0xFFCCCCCC);
 				input.setBackgroundColor(0xFF1B1B1F);
 				input.setPadding(8,8,8,8);
+				input.addTextChangedListener(new android.text.TextWatcher()
+				{
+					public void afterTextChanged(android.text.Editable s){}
+					public void beforeTextChanged(CharSequence s,int st,int c,int a){}
+					public void onTextChanged(CharSequence s,int st,int b,int c){entry.value=s.toString();}
+				});
 				row.addView(input);
 				entry.lineIndex=i;
 				entry.rawLine=entry.key+": "+entry.value;
