@@ -244,7 +244,8 @@ public class ConfigEditorActivity extends AppCompatActivity
 						String key=trimmed.substring(0,sep).trim();
 						if(key.equals(entry.key))
 						{
-							sb.append(entry.key).append(": ").append(entry.value).append("\n");
+							String indent=line.substring(0,line.indexOf(trimmed));
+							sb.append(indent).append(entry.key).append(": ").append(entry.value).append("\n");
 							entryIdx++;
 							continue;
 						}
@@ -262,6 +263,8 @@ public class ConfigEditorActivity extends AppCompatActivity
 
 			FileOutputStream fos=new FileOutputStream(file);
 			fos.write(sb.toString().getBytes(StandardCharsets.UTF_8));
+			fos.flush();
+			fos.getFD().sync();
 			fos.close();
 			Toast.makeText(this,"保存成功",Toast.LENGTH_SHORT).show();
 			finish();
