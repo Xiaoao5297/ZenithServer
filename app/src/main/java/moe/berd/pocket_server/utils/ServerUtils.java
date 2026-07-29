@@ -93,9 +93,9 @@ public class ServerUtils
 				serverProcess.waitFor();
 			}
 		}
-		catch(Exception ignored)
+		catch(Exception e)
 		{
-		
+			Log.e("PocketServer","killServer failed",e);
 		}
 	}
 	

@@ -1,6 +1,7 @@
 package moe.berd.pocket_server.activity;
 
 import android.os.Bundle;
+import android.os.Handler;
 import android.text.method.ScrollingMovementMethod;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -23,7 +24,8 @@ public class FrpActivity extends AppCompatActivity
 {
 	private ListView listView;
 	private List<FrpConfig> configList=new ArrayList<>();
-	private java.util.Map<String,Process> runningProcesses=new java.util.HashMap<>();
+		private java.util.Map<String,Process> runningProcesses=new java.util.HashMap<>();
+	private java.util.Map<String,String> logCache=new java.util.HashMap<>();
 	private String expandedName=null;
 
 	private File getConfigDir(){return new File(getFilesDir(),"frp_configs");}
@@ -204,20 +206,9 @@ public class FrpActivity extends AppCompatActivity
 				boolean showLog=running||item.name.equals(expandedName);
 				logView.setVisibility(showLog?View.VISIBLE:View.GONE);
 				logView.setMovementMethod(ScrollingMovementMethod.getInstance());
-				// 加载已有的日志文件
-				File logFile=getLogFile(item.name);
-				if(logFile.exists()&&logView.getText().length()==0)
-				{
-					try
-					{
-						BufferedReader r=new BufferedReader(new InputStreamReader(new FileInputStream(logFile),StandardCharsets.UTF_8));
-						StringBuilder sb=new StringBuilder();String l;
-						while((l=r.readLine())!=null){sb.append(l).append("\n");}
-						r.close();
-						logView.setText(sb.toString());
-					}
-					catch(Exception ignored){}
-				}
+				// 从缓存加载日志
+				String cached=logCache.get(item.name);
+				if(cached!=null) logView.setText(cached);
 				logView.setOnTouchListener((v2,event)->{
 					v2.getParent().requestDisallowInterceptTouchEvent(true);
 					return false;
@@ -254,16 +245,22 @@ public class FrpActivity extends AppCompatActivity
 			new Thread(()->{
 				try
 				{
+					FileOutputStream lfos=new FileOutputStream(logFile,true);
+					StringBuilder logBuffer=new StringBuilder();
 					String l;
 					while((l=br.readLine())!=null)
 					{
 						final String fl=stripAnsi(l);
-						try{FileOutputStream lfos=new FileOutputStream(logFile,true);lfos.write((fl+"\n").getBytes(StandardCharsets.UTF_8));lfos.close();}catch(Exception ignored2){}
+						logBuffer.append(fl).append("\n");
+						lfos.write((fl+"\n").getBytes(StandardCharsets.UTF_8));
+						final String snapshot=logBuffer.toString();
+						logCache.put(name,snapshot);
 						runOnUiThread(()->{
 							TextView tv=findLogView(name);
-							if(tv!=null)tv.append(fl+"\n");
+							if(tv!=null)tv.setText(snapshot);
 						});
 					}
+					lfos.close();
 				}
 				catch(Exception ignored){}
 				try
