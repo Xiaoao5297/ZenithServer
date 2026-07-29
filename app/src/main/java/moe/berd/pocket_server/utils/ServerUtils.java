@@ -24,13 +24,13 @@ public class ServerUtils
 {
 	private static File appDirectory=null, appFilesDirectory=null, phpFile=null;
 	private static File nukkitDataDirectory=null, pocketmineDataDirectory=null;
-	
+
 	private static volatile Process serverProcess=null;
 	private static volatile InputStreamReader stdout=null;
 	private static volatile OutputStreamWriter stdin=null;
-	
+
 	private static long startTime=0;
-	
+
 	@SuppressLint("SdCardPath")
 	public static void init(Context ctx)
 	{
@@ -60,17 +60,17 @@ public class ServerUtils
 			phpFile=old.exists() ? old : cachePhp;
 		}
 	}
-	
+
 	public static File getAppDirectory()
 	{
 		return appDirectory;
 	}
-	
+
 	public static File getAppFilesDirectory()
 	{
 		return appFilesDirectory;
 	}
-	
+
 	public static File getDataDirectory()
 	{
 		File extDir=Environment.getExternalStorageDirectory();
@@ -81,7 +81,7 @@ public class ServerUtils
 		dir.mkdirs();
 		return dir;
 	}
-	
+
 	public static void killServer()
 	{
 		try
@@ -98,7 +98,7 @@ public class ServerUtils
 			Log.e("PocketServer","killServer failed",e);
 		}
 	}
-	
+
 	public static boolean isRunning()
 	{
 		try
@@ -114,7 +114,7 @@ public class ServerUtils
 		}
 		return false;
 	}
-	
+
 	@SuppressWarnings("SpellCheckingInspection")
 	public static void runServer()
 	{
@@ -140,7 +140,7 @@ public class ServerUtils
 			}
 			catch(Exception ignored)
 			{
-			
+
 			}
 		}
 		String[] args;
@@ -207,7 +207,7 @@ public class ServerUtils
 					}
 					catch(IOException ignored)
 					{
-					
+
 					}
 					catch(Exception e)
 					{
@@ -260,7 +260,7 @@ public class ServerUtils
 			killServer();
 		}
 	}
-	
+
 	public static volatile boolean isManualStop=false;
 
 	public static void restartServer()
@@ -293,7 +293,7 @@ public class ServerUtils
 		}
 		return true;
 	}
-	
+
 	public static void walkSetPermission(File folder)
 	{
 		folder.setReadable(true,true);
@@ -313,7 +313,7 @@ public class ServerUtils
 			}
 		}
 	}
-	
+
 	public static void setPermission()
 	{
 		try
@@ -332,7 +332,7 @@ public class ServerUtils
 			e.printStackTrace();
 		}
 	}
-	
+
 	private static void chmodExecutable(File file)
 	{
 		file.setExecutable(true,true);
@@ -351,12 +351,12 @@ public class ServerUtils
 			}
 		}
 	}
-	
+
 	public static void copyStream(InputStream is,OutputStream os) throws IOException
 	{
 		copyStream(is,os,true);
 	}
-	
+
 	public static void copyStream(InputStream is,OutputStream os,boolean close) throws IOException
 	{
 		int cou;
@@ -371,7 +371,7 @@ public class ServerUtils
 			os.close();
 		}
 	}
-	
+
 	public static URLConnection openNetConnection(String url) throws Exception
 	{
 		URL req=new URL(url);
@@ -381,7 +381,7 @@ public class ServerUtils
 		connection.connect();
 		return connection;
 	}
-	
+
 	public static void installBinary(File target,Context ctx,String filename,String friendlyName) throws Exception
 	{
 		AssetManager assets=ctx.getAssets();
@@ -429,12 +429,12 @@ public class ServerUtils
 		}
 		chmodExecutable(target);
 	}
-	
+
 	public static void installPHP(Context ctx,String version) throws Exception
 	{
 		installBinary(new File(getAppDirectory(),"php"),ctx,"php" + version,"PHP" + version);
 	}
-	
+
 	public static void installPhpFromAsset(Context ctx,String filename) throws Exception
 	{
 		File appDir=getAppDirectory();
@@ -456,7 +456,7 @@ public class ServerUtils
 		while((l=r.readLine())!=null) out.append(l).append("\n");
 		r.close();
 		int code=proc.waitFor();
-		Log.e("PocketServer","tar exit="+code+" out="+out.toString());
+		Log.d("PocketServer","tar exit="+code+" out="+out.toString());
 		xzFile.delete();
 		if(code!=0) throw new RuntimeException("解压失败("+code+"):\n"+out.toString());
 		File extracted=new File(appDir,filename);
@@ -479,7 +479,7 @@ public class ServerUtils
 		chmodExecutable(cacheTarget);
 		phpFile=phpTarget;
 	}
-	
+
 	private static File findPhpBinary(File dir)
 	{
 		File[] files=dir.listFiles();
@@ -517,7 +517,7 @@ public class ServerUtils
 	{
 		return phpFile;
 	}
-	
+
 	public static void installBusybox(Context ctx) throws Exception
 	{
 		File target=new File(getAppDirectory(),"busybox");
@@ -526,7 +526,7 @@ public class ServerUtils
 			installBinary(target,ctx,"busybox","Busybox");
 		}
 	}
-	
+
 	public static void mountJavaLibrary() throws Exception
 	{
 		String suCmd=ConfigProvider.getBoolean("KusudMode",false) ? "ku.sud" : "su";
@@ -548,17 +548,17 @@ public class ServerUtils
 			throw new RuntimeException("Mount failed.");
 		}
 	}
-	
+
 	public static boolean installedPHP()
 	{
 		return new File(getAppDirectory(),"php").exists();
 	}
-	
+
 	public static boolean installedJava()
 	{
 		return new File(getAppDirectory(),"java/jre/bin/java").exists();
 	}
-	
+
 	public static boolean javaLibraryNotFound()
 	{
 		String[] list=new File("/lib").list();
@@ -574,7 +574,7 @@ public class ServerUtils
 		}
 		return true;
 	}
-	
+
 	public static boolean installedServerSoftware()
 	{
 		if(MainActivity.nukkitMode)

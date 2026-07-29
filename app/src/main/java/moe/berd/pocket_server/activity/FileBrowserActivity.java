@@ -76,7 +76,7 @@ public class FileBrowserActivity extends AppCompatActivity
 	protected void onCreate(Bundle savedInstanceState)
 	{
 		super.onCreate(savedInstanceState);
-		setTitle("文件管理");
+		setTitle(R.string.file_manager);
 
 		LinearLayout layout=new LinearLayout(this);
 		layout.setOrientation(LinearLayout.VERTICAL);

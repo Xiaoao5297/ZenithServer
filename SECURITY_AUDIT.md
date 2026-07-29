@@ -328,6 +328,63 @@ writer.close();
 
 ---
 
+---
+
+## 附录 A：剩余待修复小问题
+
+以下问题均已评估为低风险，建议在后续迭代中清理：
+
+### A.1 `exec(String)` 字符串拆分形式未统一
+
+| 条目 | 内容 |
+|------|------|
+| **是什么** | `Runtime.exec()` 调用使用字符串重载而非数组重载，依赖 shell 分词 |
+| **在哪里** | `MainActivity.java:365-368` |
+| **为什么** | 代码为 `Runtime.getRuntime().exec("../busybox tar zxf nukkit_library.tar.gz", new String[0], new File(...))`。虽然参数字面量是硬编码的，不存在实际注入风险，但与代码库中其他统一使用数组形式的地方不一致。 |
+| **如何修复** | 改为数组形式： |
+
+```java
+// 当前写法
+Runtime.getRuntime().exec("../busybox tar zxf nukkit_library.tar.gz", ...);
+
+// 推荐写法
+Runtime.getRuntime().exec(new String[]{
+    "../busybox", "tar", "zxf", "nukkit_library.tar.gz"
+}, ...);
+```
+
+---
+
+### A.2 `currentLog` 后台线程无同步读取
+
+| 条目 | 内容 |
+|------|------|
+| **是什么** | `ConsoleFragment.currentLog` 在 UI 线程的读取已加锁，但在后台线程的 `toString()` 读取未加锁 |
+| **在哪里** | `MainActivity.java:281` |
+| **为什么** | `SpannableStringBuilder` 非线程安全。虽然 `toString()` 构造新字符串不太可能崩溃，但并发写入时内部字符数组可能处于不一致状态，理论上可读到损坏数据。 |
+| **如何修复** | 读取前加 `synchronized(logLock)`： |
+
+```java
+String logText;
+synchronized(ConsoleFragment.logLock) {
+    logText = ConsoleFragment.currentLog.toString();
+}
+os.write(logText.getBytes(StandardCharsets.UTF_8));
+```
+
+---
+
+### A.3 零散 `catch(Exception ignored)` 未打日志
+
+| 条目 | 内容 |
+|------|------|
+| **是什么** | 代码库中仍有数处 `catch(Exception ignored) { }` 空块或仅打印简短消息 |
+| **在哪里** | `MainActivity.java:501, 710, 846, 873` 等处 |
+| **为什么** | 异常被完全静默，运行时错误无法被定位和调试 |
+| **如何修复** | 至少使用 `Log.e(TAG, message, e)` 打印异常堆栈 |
+
+---
+
 ## 附：涉及网络下载的所有功能一览
 
 见 [NetworkDownloadFunctions.md](./NetworkDownloadFunctions.md) 或参考主文档的总结：

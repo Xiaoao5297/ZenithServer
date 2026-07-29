@@ -28,19 +28,19 @@ public class ServerAssistantFragment extends Fragment
 		layout.setPadding(30,30,30,30);
 
 		TextView title=new TextView(getActivity());
-		title.setText("服务器助手");
+		title.setText(R.string.server_assistant);
 		title.setTextColor(0xFFFFFFFF);
 		title.setTextSize(20);
 		title.setPadding(0,0,0,30);
 		layout.addView(title);
 
-		layout.addView(createEntry("内网穿透","将本地服务器暴露到公网",R.drawable.ic_dns,v->{
+		layout.addView(createEntry(getString(R.string.frp),getString(R.string.frp_description),R.drawable.ic_dns,v->{
 			startActivity(new Intent(getActivity(),FrpActivity.class));
 		}));
-		layout.addView(createEntry("自动备份","定时备份服务器数据",R.drawable.ic_storage,v->{
+		layout.addView(createEntry(getString(R.string.auto_backup),getString(R.string.backup_description),R.drawable.ic_storage,v->{
 			startActivity(new Intent(getActivity(),BackupActivity.class));
 		}));
-		layout.addView(createEntry("文件管理","浏览和管理服务器文件",R.drawable.ic_folder,v->{
+		layout.addView(createEntry(getString(R.string.file_manager),getString(R.string.file_manager_description),R.drawable.ic_folder,v->{
 			startActivity(new Intent(getActivity(),FileBrowserActivity.class));
 		}));
 

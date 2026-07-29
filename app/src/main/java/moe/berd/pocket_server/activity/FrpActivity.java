@@ -36,7 +36,7 @@ public class FrpActivity extends AppCompatActivity
 	protected void onCreate(Bundle savedInstanceState)
 	{
 		super.onCreate(savedInstanceState);
-		setTitle("内网穿透");
+		setTitle(R.string.frp);
 
 		LinearLayout layout=new LinearLayout(this);
 		layout.setOrientation(LinearLayout.VERTICAL);
