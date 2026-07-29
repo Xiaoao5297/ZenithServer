@@ -199,7 +199,7 @@ public class ConsoleFragment extends Fragment implements Handler.Callback
 			});
 			break;
 		case MESSAGE_UPDATE_LINE:
-			label_current.setText(currentLine);
+			synchronized(logLock) { label_current.setText(currentLine); }
 			break;
 		}
 		return true;
