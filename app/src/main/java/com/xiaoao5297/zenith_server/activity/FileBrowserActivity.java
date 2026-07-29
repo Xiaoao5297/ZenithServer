@@ -95,7 +95,11 @@ public class FileBrowserActivity extends AppCompatActivity
 
 		listView.setOnItemClickListener((parent,view,position,id)->{
 			FileItem item=fileList.get(position);
-			if(".".equals(item.name)) return;
+			if(".".equals(item.name))
+			{
+				if(clipboard!=null) pasteFile();
+				return;
+			}
 			File clicked=new File(currentDir,item.name);
 			if(clicked.isDirectory())
 			{
@@ -168,17 +172,14 @@ public class FileBrowserActivity extends AppCompatActivity
 				{
 					icon.setImageResource(R.drawable.ic_folder);
 					more.setVisibility(View.GONE);
-					row.setOnClickListener(v2->{
-						if(clipboard!=null) pasteFile();
-					});
 					if(clipboard!=null)
 					{
-						name.setText(". (点击粘贴)");
+						name.setText(R.string.click_to_paste);
 						name.setTextColor(0xFFFFCC00);
 					}
 					else
 					{
-						name.setText(". (当前目录)");
+						name.setText(R.string.current_directory);
 						name.setTextColor(0xFFAAAAAA);
 					}
 				}
@@ -188,7 +189,6 @@ public class FileBrowserActivity extends AppCompatActivity
 					name.setText("..");
 					name.setTextColor(0xFFAAAAAA);
 					more.setVisibility(View.GONE);
-					row.setOnClickListener(null);
 				}
 				else
 				{
@@ -196,7 +196,6 @@ public class FileBrowserActivity extends AppCompatActivity
 					name.setText(item.name);
 					name.setTextColor(0xFFCCCCCC);
 					more.setVisibility(View.VISIBLE);
-					row.setOnClickListener(null);
 					final File file=new File(currentDir,item.name);
 					more.setOnClickListener(v2->showFileMenu(file,item));
 				}
