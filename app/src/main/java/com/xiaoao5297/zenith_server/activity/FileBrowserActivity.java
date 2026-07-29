@@ -188,6 +188,7 @@ public class FileBrowserActivity extends AppCompatActivity
 					name.setText("..");
 					name.setTextColor(0xFFAAAAAA);
 					more.setVisibility(View.GONE);
+					row.setOnClickListener(null);
 				}
 				else
 				{
@@ -195,6 +196,7 @@ public class FileBrowserActivity extends AppCompatActivity
 					name.setText(item.name);
 					name.setTextColor(0xFFCCCCCC);
 					more.setVisibility(View.VISIBLE);
+					row.setOnClickListener(null);
 					final File file=new File(currentDir,item.name);
 					more.setOnClickListener(v2->showFileMenu(file,item));
 				}
