@@ -2,7 +2,7 @@
 
 在 Android 手机上运行 `Minecraft Bedrock Edition` 或 `Minecraft Pocket Edition` 服务端（PocketMine-MP / Nukkit）的管理工具。
 
-基于 [xiaoao5297/ZenithServer](https://github.com/xiaoao5297/ZenithServer) 改进，修复了大量 Bug 和安全漏洞，新增多项功能。
+基于 [xiaoao5297/PocketServer](https://github.com/fengberd/PocketServer) 改进，修复了大量 Bug 和安全漏洞，新增多项功能。
 
 ## 与原版的差异
 
