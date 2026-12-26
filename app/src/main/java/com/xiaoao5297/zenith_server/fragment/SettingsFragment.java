@@ -130,33 +130,6 @@ public class SettingsFragment extends PreferenceFragmentCompat
 				return false;
 			}
 		});
-		findPreference("button_console_wrap").setOnPreferenceClickListener(new Preference.OnPreferenceClickListener()
-		{
-			@Override
-			public boolean onPreferenceClick(Preference preference)
-			{
-				final String[] names={"不换行","保留词语换行"};
-				final String[] values={"nowrap","wrap"};
-				String cur=ConfigProvider.getString("ConsoleWrap","wrap");
-				int checked=0;
-				for(int i=0;i<values.length;i++) if(values[i].equals(cur)) checked=i;
-				new AlertDialog.Builder(main)
-					.setTitle("换行模式")
-					.setSingleChoiceItems(names,checked,new DialogInterface.OnClickListener()
-					{
-						@Override
-						public void onClick(DialogInterface dialog,int which)
-					{
-						ConfigProvider.set("ConsoleWrap",values[which]);
-						findPreference("button_console_wrap").setSummary(names[which]);
-						dialog.dismiss();
-					}
-					})
-					.setNegativeButton("取消",null)
-					.show();
-				return false;
-			}
-		});
 		findPreference("button_editor_font").setOnPreferenceClickListener(new Preference.OnPreferenceClickListener()
 		{
 			@Override

@@ -141,6 +141,7 @@ public class MainFragment extends Fragment implements View.OnClickListener
 				main.startService(serverIntent);
 				ServerUtils.runServer();
 			}
+			refreshElements();
 		}
 		else if(id==R.id.button_stop)
 		{
@@ -225,10 +226,11 @@ public class MainFragment extends Fragment implements View.OnClickListener
 	public void refreshElements()
 	{
 		boolean running=ServerUtils.isRunning();
-		button_stop.setEnabled(running);
-		button_mount.setEnabled(!running);
-		radio_nukkit.setEnabled(!running);
-		radio_pocketmine.setEnabled(!running);
+		boolean starting=ServerUtils.isStarting();
+		button_stop.setEnabled(running || starting);
+		button_mount.setEnabled(!running && !starting);
+		radio_nukkit.setEnabled(!running && !starting);
+		radio_pocketmine.setEnabled(!running && !starting);
 		
 		if(!ServerUtils.installedServerSoftware())
 		{
@@ -258,6 +260,6 @@ public class MainFragment extends Fragment implements View.OnClickListener
 				running=true;
 			}
 		}
-		button_start.setEnabled(!running);
+		button_start.setEnabled(!running && !starting);
 	}
 }

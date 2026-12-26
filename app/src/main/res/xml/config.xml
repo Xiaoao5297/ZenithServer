@@ -73,12 +73,6 @@
             android:title="控制台字体"
             android:summary="系统默认"
             android:icon="@drawable/ic_format_size"/>
-        <Preference
-            android:key="button_console_wrap"
-            android:title="自动换行"
-            android:summary="保留词语换行"
-            android:icon="@drawable/ic_list"/>
-
     </PreferenceCategory>
 
     <PreferenceCategory

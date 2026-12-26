@@ -1,71 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout
+<FrameLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:padding="10dp">
 
-    <HorizontalScrollView
-        android:id="@+id/horizontalScrollView"
+    <com.termux.view.TerminalView
+        android:id="@+id/terminal_view"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_above="@+id/button_send"
-        android:paddingBottom="4dp"
-        android:fillViewport="true"
-        android:background="#FF000000">
+        android:background="#FF000000"
+        android:focusable="true"
+        android:focusableInTouchMode="true"
+        android:contentDescription="服务器终端" />
 
-        <ScrollView
-            android:id="@+id/logScrollView"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/label_log"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:ellipsize="none"
-                    android:textColor="#F7F7F7"
-                    android:textIsSelectable="true"/>
-
-                <TextView
-                    android:id="@+id/label_current"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:ellipsize="none"
-                    android:textColor="#F7F7F7"
-                    android:textIsSelectable="true"/>
-
-            </LinearLayout>
-
-        </ScrollView>
-
-    </HorizontalScrollView>
-
-    <EditText
-        android:id="@+id/edit_command"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_alignLeft="@+id/horizontalScrollView"
-        android:layout_alignParentBottom="true"
-        android:layout_toLeftOf="@+id/button_send"
-        android:ems="10">
-
-    </EditText>
-
-    <Button
-        android:id="@+id/button_send"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignBaseline="@id/edit_command"
-        android:layout_alignBottom="@id/edit_command"
-        android:layout_alignRight="@+id/horizontalScrollView"
-        android:drawableStart="@drawable/ic_send"
-        android:drawablePadding="4dp"
-        android:text="@string/button_send"/>
-
-</RelativeLayout>
+</FrameLayout>

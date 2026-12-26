@@ -42,7 +42,8 @@ import com.xiaoao5297.zenith_server.utils.*;
 @SuppressWarnings({"ResultOfMethodCallIgnored","UnusedReturnValue"})
 public class MainActivity extends AppCompatActivity implements Handler.Callback
 {
-	public final static int ACTION_STOP_SERVICE=1, ACTION_START_FAILED_WARNING=2;
+	public final static int ACTION_STOP_SERVICE=1, ACTION_START_FAILED_WARNING=2,
+		ACTION_SERVER_STATE_CHANGED=3, ACTION_SERVER_START_PHASE=4;
 
 	public final static int CHOOSE_PHP_CODE=1, CHOOSE_JAVA_CODE=2;
 
@@ -411,17 +412,13 @@ public class MainActivity extends AppCompatActivity implements Handler.Callback
 		int id=item.getItemId();
 		if(id==R.id.menu_clear)
 		{
-			ConsoleFragment cf=(ConsoleFragment)pagerAdapter.pages[1];
-			cf.clearLog();
-			if(cf.label_log!=null) cf.label_log.setText("");
-			if(cf.label_current!=null) cf.label_current.setText("");
+			ConsoleFragment.clearLog();
 			return true;
 		}
 		if(id==R.id.menu_copy)
 		{
-			ConsoleFragment cf=(ConsoleFragment)pagerAdapter.pages[1];
 			ClipboardManager cm=(ClipboardManager)getSystemService(Context.CLIPBOARD_SERVICE);
-			cm.setPrimaryClip(ClipData.newPlainText("ZenithServer_ConsoleLog",ConsoleFragment.currentLog));
+			cm.setPrimaryClip(ClipData.newPlainText("ZenithServer_ConsoleLog",ConsoleFragment.getLogText()));
 			toast(R.string.message_copied);
 			return true;
 		}
@@ -481,8 +478,14 @@ public class MainActivity extends AppCompatActivity implements Handler.Callback
 		switch(msg.arg1)
 		{
 		case ACTION_STOP_SERVICE:
-			stopService(serverIntent);
-			getMainFragment().refreshElements();
+			if(serverIntent!=null) stopService(serverIntent);
+			if(pagerAdapter!=null) getMainFragment().refreshElements();
+			break;
+		case ACTION_SERVER_STATE_CHANGED:
+			if(pagerAdapter!=null) getMainFragment().refreshElements();
+			break;
+		case ACTION_SERVER_START_PHASE:
+			if(pagerAdapter!=null) getMainFragment().refreshElements();
 			break;
 		case ACTION_START_FAILED_WARNING:
 			runOnUiThread(new Runnable()

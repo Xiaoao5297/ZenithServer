@@ -36,7 +36,7 @@ public class ServerService extends Service
 	@Override
 	public void onDestroy()
 	{
-		ServerUtils.killServer();
+		if(!ServerUtils.isRestarting()) ServerUtils.killServer();
 	}
 	
 	@Override

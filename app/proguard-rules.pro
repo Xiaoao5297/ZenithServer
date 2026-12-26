@@ -15,3 +15,6 @@
 #-keepclassmembers class fqcn.of.javascript.interface.for.webview {
 #   public *;
 #}
+# TerminalSession creates its native PTY through JNI method names.
+-keep class com.termux.terminal.** { *; }
+-keep class com.termux.view.** { *; }

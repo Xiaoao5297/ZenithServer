@@ -26,14 +26,14 @@ public class ServerUtils
 	private static File nukkitDataDirectory=null, pocketmineDataDirectory=null;
 
 	private static volatile Process serverProcess=null;
-	private static volatile InputStreamReader stdout=null;
-	private static volatile OutputStreamWriter stdin=null;
-
-	private static long startTime=0;
+	private static volatile boolean starting=false;
+	private static volatile boolean restarting=false;
+	private static volatile long startGeneration=0;
 
 	@SuppressLint("SdCardPath")
 	public static void init(Context ctx)
 	{
+		TerminalSessionManager.init(ctx.getApplicationContext());
 		appFilesDirectory=ctx.getFilesDir();
 		if(appFilesDirectory==null)
 		{
@@ -87,11 +87,10 @@ public class ServerUtils
 		try
 		{
 			ConsoleFragment.logLine("[ZenithServer] Killing server...");
-			if(serverProcess!=null)
-			{
-				serverProcess.destroy();
-				serverProcess.waitFor();
-			}
+			startGeneration++;
+			starting=false;
+			TerminalSessionManager.stop();
+			if(serverProcess!=null) serverProcess.destroy();
 		}
 		catch(Exception e)
 		{
@@ -101,164 +100,79 @@ public class ServerUtils
 
 	public static boolean isRunning()
 	{
-		try
-		{
-			if(serverProcess!=null)
-			{
-				serverProcess.exitValue();
-			}
-		}
-		catch(Exception e)
-		{
-			return true;
-		}
-		return false;
+		return TerminalSessionManager.isRunning();
+	}
+
+	public static boolean isStarting()
+	{
+		return starting;
+	}
+
+	public static boolean isRestarting()
+	{
+		return restarting;
 	}
 
 	@SuppressWarnings("SpellCheckingInspection")
 	public static void runServer()
 	{
-		File f=new File(getDataDirectory(),"tmp");
-		if(!f.isDirectory() && f.exists())
-		{
-			f.delete();
-		}
-		f.mkdirs();
-		setPermission();
-		String file=MainActivity.nukkitMode ? "/Nukkit.jar" : (new File(getDataDirectory(),"/PocketMine-MP.phar")
-			.exists() ? "/PocketMine-MP.phar" : "/src/pocketmine/PocketMine.php");
-		File ini=new File(getDataDirectory() + "/php.ini");
-		if(!MainActivity.nukkitMode && !ini.exists())
-		{
+		if(isRunning() || starting) return;
+		starting=true;
+		final long generation=++startGeneration;
+		final boolean mode=MainActivity.nukkitMode;
+		new Thread(() -> {
 			try
 			{
-				ini.createNewFile();
-				FileOutputStream os=new FileOutputStream(ini);
-				os.write(("zend.enable_gc=On\nzend.assertions=-1\n\nenable_dl=On\nallow_url_fopen=On\nmax_execution_time=0\nregister_argc_argv=On\n\nerror_reporting=-1\ndisplay_errors=stderr\ndisplay_startup_errors=On\n\ndefault_charset=\"UTF-8\"\n\nphar.readonly=Off\nphar.require_hash=On\n\nopcache.enable=1\nopcache.enable_cli=1\nopcache.save_comments=1\nopcache.load_comments=1\nopcache.fast_shutdown=0\nopcache.memory_consumption=128\nopcache.interned_strings_buffer=8\nopcache.max_accelerated_files=4000\nopcache.optimization_level=0xffffffff")
-					.getBytes(StandardCharsets.UTF_8));
-				os.close();
+				File dataDirectory=getDataDirectory();
+				File tmp=new File(dataDirectory,"tmp");
+				if(!tmp.isDirectory() && tmp.exists()) tmp.delete();
+				tmp.mkdirs();
+				setPermission();
+				String file=mode ? "/Nukkit.jar" : (new File(dataDirectory,"PocketMine-MP.phar").exists()
+					? "/PocketMine-MP.phar" : "/src/pocketmine/PocketMine.php");
+				File ini=new File(dataDirectory,"php.ini");
+				if(!mode && !ini.exists()) createDefaultPhpIni(ini);
+				String[] args=mode ? new String[]{
+					getAppDirectory()+"/java/jre/bin/java","-Djline.terminal=off","-jar",
+					new File(dataDirectory,file).getAbsolutePath(),MainActivity.ansiMode ? "enable-ansi" : "disable-ansi"
+				} : new String[]{
+					phpFile.getAbsolutePath(),"-c",ini.getAbsolutePath(),new File(dataDirectory,file).getAbsolutePath(),
+					MainActivity.ansiMode ? "--enable-ansi" : "--disable-ansi","--no-wizard"
+				};
+				if(generation!=startGeneration) return;
+				String[] environment=buildTerminalEnvironment(tmp);
+				MainActivity.postMessage(MainActivity.ACTION_SERVER_START_PHASE,0,"启动终端");
+				TerminalSessionManager.start(args[0],dataDirectory.getAbsolutePath(),args,environment);
+				starting=false;
 			}
-			catch(Exception ignored)
+			catch(Exception e)
 			{
-
+				starting=false;
+				ConsoleFragment.logLine("[ZenithServer] Unable to start " + (mode ? "Java" : "PHP") + ".");
+				ConsoleFragment.logLine(e.toString());
+				MainActivity.postStartFailedWarning();
+				MainActivity.postStopService();
 			}
-		}
-		String[] args;
-		if(MainActivity.nukkitMode)
-		{
-			args=new String[]{
-				getAppDirectory() + "/java/jre/bin/java","-Djline.terminal=off","-jar",
-				getDataDirectory() + file,MainActivity.ansiMode ? "enable-ansi" : "disable-ansi"
-			};
-		}
-		else
-		{
-			args=new String[]{
-				phpFile.getAbsolutePath(),
-				"-c",
-				getDataDirectory() + "/php.ini",
-				getDataDirectory() + file,
-				MainActivity.ansiMode ? "--enable-ansi" : "--disable-ansi",
-				"--no-wizard"
-			};
-		}
-		try
-		{
-			startTime=System.currentTimeMillis();
-			ProcessBuilder builder=new ProcessBuilder(args);
-			builder.redirectErrorStream(true);
-			builder.directory(getDataDirectory());
-			builder.environment().put("TMPDIR",getDataDirectory() + "/tmp");
-			serverProcess=builder.start();
-			stdout=new InputStreamReader(serverProcess.getInputStream(),StandardCharsets.UTF_8);
-			stdin=new OutputStreamWriter(serverProcess.getOutputStream(),StandardCharsets.UTF_8);
-			Thread tMonitor=new Thread()
-			{
-				public void run()
-				{
-					BufferedReader br=new BufferedReader(stdout);
-					try
-					{
-						int size;
-						char[] buffer=new char[8192];
-						while(isRunning() && (size=br.read(buffer,0,buffer.length))!=-1)
-						{
-							StringBuilder s=new StringBuilder();
-							for(int i=0;i<size;i++)
-							{
-								char c=buffer[i];
-								switch(c)
-								{
-								case '\r':
-									continue;
-								case '\n':
-									ConsoleFragment.logLine(s.toString());
-									s=new StringBuilder();
-									break;
-								case '\u0007':
-									s=new StringBuilder();
-									break;
-								default:
-									s.append(c);
-									break;
-								}
-							}
-						}
-					}
-					catch(IOException ignored)
-					{
+		}).start();
+	}
 
-					}
-					catch(Exception e)
-					{
-						e.printStackTrace();
-					}
-				finally
-				{
-					try
-					{
-						br.close();
-					}
-					catch(Exception e)
-					{
-						e.printStackTrace();
-					}
-				}
-				boolean crashed=System.currentTimeMillis()-startTime>=3000;
-				if(crashed)
-				{
-					ConsoleFragment.logLine("[ZenithServer] Server was stopped.");
-				}
-				else
-				{
-					ConsoleFragment.logLine("[ZenithServer] Server start failed!");
-					MainActivity.postStartFailedWarning();
-				}
-				boolean autoRestart=ConfigProvider.getBoolean("AutoRestart",true) && !isManualStop && crashed;
-				isManualStop=false;
-				if(autoRestart)
-				{
-					ConsoleFragment.logLine("[ZenithServer] 10 秒后自动重启...");
-					try { Thread.sleep(10000); } catch(Exception ignored){}
-					if(isRunning()) return;
-					ConsoleFragment.logLine("[ZenithServer] 正在自动重启...");
-					runServer();
-				}
-				else
-				{
-					MainActivity.postStopService();
-				}
-				}
-			};
-			tMonitor.start();
-		}
-		catch(Exception e)
-		{
-			ConsoleFragment.logLine("[ZenithServer] Unable to start " + (MainActivity.nukkitMode ? "Java" : "PHP") + ".");
-			ConsoleFragment.logLine(e.toString());
-			MainActivity.postStopService();
-			killServer();
-		}
+	private static void createDefaultPhpIni(File ini) throws IOException
+	{
+		ini.getParentFile().mkdirs();
+		FileOutputStream os=new FileOutputStream(ini);
+		os.write(("zend.enable_gc=On\nzend.assertions=-1\n\nenable_dl=On\nallow_url_fopen=On\nmax_execution_time=0\nregister_argc_argv=On\n\nerror_reporting=-1\ndisplay_errors=stderr\ndisplay_startup_errors=On\n\ndefault_charset=\"UTF-8\"\n\nphar.readonly=Off\nphar.require_hash=On\n\nopcache.enable=1\nopcache.enable_cli=1\nopcache.save_comments=1\nopcache.load_comments=1\nopcache.fast_shutdown=0\nopcache.memory_consumption=128\nopcache.interned_strings_buffer=8\nopcache.max_accelerated_files=4000\nopcache.optimization_level=0xffffffff").getBytes(StandardCharsets.UTF_8));
+		os.close();
+	}
+
+	private static String[] buildTerminalEnvironment(File tmp)
+	{
+		HashMap<String,String> values=new HashMap<>(System.getenv());
+		values.put("TMPDIR",tmp.getAbsolutePath());
+		values.put("TERM","xterm-256color");
+		String[] result=new String[values.size()];
+		int i=0;
+		for(Map.Entry<String,String> entry:values.entrySet()) result[i++]=entry.getKey()+"="+entry.getValue();
+		return result;
 	}
 
 	public static volatile boolean isManualStop=false;
@@ -266,6 +180,8 @@ public class ServerUtils
 	public static void restartServer()
 	{
 		new Thread(()->{
+			restarting=true;
+			isManualStop=true;
 			ConsoleFragment.logLine("[ZenithServer] 正在重启服务器...");
 			writeCommand("stop");
 			try { Thread.sleep(2000); } catch(Exception ignored){}
@@ -274,23 +190,15 @@ public class ServerUtils
 				killServer();
 				try { Thread.sleep(1000); } catch(Exception ignored){}
 			}
-			MainActivity.postStopService();
-			try { Thread.sleep(500); } catch(Exception ignored){}
 			runServer();
+			restarting=false;
 		}).start();
 	}
 
 	public static boolean writeCommand(String cmd)
 	{
-		try
-		{
-			stdin.write(cmd + "\r\n");
-			stdin.flush();
-		}
-		catch(Exception e)
-		{
-			return false;
-		}
+		if(!isRunning()) return false;
+		TerminalSessionManager.write(cmd);
 		return true;
 	}
 
