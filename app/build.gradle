@@ -8,7 +8,8 @@ android {
 
     defaultConfig {
         applicationId "com.xiaoao5297.zenith_server"
-        minSdkVersion 21
+        // Termux terminal-view v0.118.3 requires API 24 for its PTY library.
+        minSdkVersion 24
         targetSdk 28
         versionCode 1101
         versionName "1.1.1.0"
