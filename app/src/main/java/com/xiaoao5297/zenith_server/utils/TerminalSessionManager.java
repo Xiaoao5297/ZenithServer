@@ -107,7 +107,15 @@ public final class TerminalSessionManager implements TerminalSessionClient, Term
 
     public static void clear() {
         if (instance == null || instance.session == null || instance.session.getEmulator() == null) return;
-        instance.session.reset();
+        TerminalSession session = instance.session;
+        TerminalEmulator emulator = session.getEmulator();
+        emulator.getScreen().clearTranscript();
+        byte[] clearScreen = "\u001b[2J\u001b[H".getBytes(StandardCharsets.UTF_8);
+        emulator.append(clearScreen, clearScreen.length);
+        if (instance.terminalView != null) {
+            instance.terminalView.setTopRow(0);
+        }
+        instance.onTextChanged(session);
     }
 
     public static String getTranscriptText() {
